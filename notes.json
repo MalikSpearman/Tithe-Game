@@ -1,5 +1,16 @@
 [
  {
+  "version": "0.1.4",
+  "date": "Dec 1, 2026",
+  "title": "Art on the Field",
+  "items": [
+   "Cards in play now show their full painting down to the stats, with their abilities as large icons, like Master Duel; tap any card to read its rules",
+   "The \"Battle-proof\" tag on a card no longer wraps onto two lines over its name",
+   "The glowing Actions and Grave buttons no longer make the game redraw the screen every frame, so idle duels use less power",
+   "All four duel emotes play their recorded voice lines"
+  ]
+ },
+ {
   "version": "0.1.3",
   "date": "Dec 1, 2026",
   "title": "Polish Pass",
