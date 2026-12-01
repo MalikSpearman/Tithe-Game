@@ -1,5 +1,18 @@
 [
  {
+  "version": "0.1.3",
+  "date": "Dec 1, 2026",
+  "title": "Polish Pass",
+  "items": [
+   "Aiming an attack now has a Cancel button, at every screen size; it lets the creature go and closes the card viewer",
+   "Galaxy Z Fold inner screen: your nameplate rises clear of a lifted hand card, and the rival's life counter no longer runs off the right edge",
+   "The card viewer never cuts its stats off in a short space; it switches to a compact layout and scrolls",
+   "Duel logs no longer say \"the The Valkyrie Host\" for decks whose name starts with The (duels, tag and free-for-all)",
+   "Store on phones and the Fold cover screen: Hettie no longer sits on top of the section tiles",
+   "Checked with a full QA sweep: every card face, every voice line, 15 screen sizes and all the duel controls"
+  ]
+ },
+ {
   "version": "0.1.2",
   "date": "Nov 25, 2026",
   "title": "Smoother Duels",

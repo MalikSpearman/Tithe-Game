@@ -1,7 +1,7 @@
 {
   "name": "tithe",
   "productName": "Tithe",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Tithe, a dark-fantasy card game where every card you play costs your deck",
   "main": "electron/main.js",
   "private": true,

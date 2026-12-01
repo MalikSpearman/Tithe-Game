@@ -3010,7 +3010,7 @@ body.b3dprev #game .pbar{--pmClear:96px}
 body.b3phone #game .pbar{--pmClear:64px}
 body.b3land.b3phone #game .pbar{width:calc(var(--b3Lg) - 24px)}
 /* the plates never run the full width of the screen, at any size (Malik, 2026-11-16): at most 400px, in portrait at most 70% of the width */
-body.b3dprev:not(.b3land):not(.b3phone) #game #ebar{width:min(400px,70%);margin-left:auto;margin-right:0}
+body.b3dprev:not(.b3land):not(.b3phone) #game #ebar{width:min(400px,70%);margin-left:auto;margin-right:22px} /* room for the life drop on the medallion's lower right (it ran off the Fold's right edge, QA 2026-12-01) */
 /* the rival's plate in the top-right corner, mirrored (portrait on the outer edge), like Master Duel (Malik, 2026-11-11: "enemy profile
    card needs to be top right like yugioh master duel"); yours stays bottom-left */
 body.b3land #game #ebar{top:var(--b3EbT,calc(var(--b3Tg) + 2px));left:auto;right:var(--b3EbR,12px)}
@@ -3039,7 +3039,7 @@ body:has(#overlay:not([hidden])) :is(.b3ph,.b3dockbar),body:has(.respond) :is(.b
 body.b3land .b3ph{right:16px;top:auto;bottom:14px;translate:none} /* bottom-right corner, across from your plate (Master Duel) */
 body.b3dprev:not(.b3land) .b3ph{right:12px;top:calc(var(--b3HT) - var(--b3MB,44px) - 14px);translate:0 -100%;width:auto;height:44px;border-radius:999px;flex-direction:row;gap:8px;padding:0 16px}
 body.b3dprev:not(.b3land) .b3ph small{display:none}
-body.b3dprev:not(.b3land):not(.b3phone) #game #mbar{position:fixed;left:8px;right:auto;width:min(400px,70%);top:calc(var(--b3HTg) - 4px);translate:0 -100%;margin:0;z-index:21}
+body.b3dprev:not(.b3land):not(.b3phone) #game #mbar{position:fixed;left:8px;right:auto;width:min(400px,70%);top:calc(var(--b3HTg) - 4px);translate:0 calc(-100% - var(--b3mlift,0px));transition:translate .16s ease-out;margin:0;z-index:21} /* rises clear of a lifted hand card (b3hPlateLift, duel-ui/ui_9z_b3hud.js) */
 .b3phm{position:fixed;z-index:30;display:flex;flex-direction:column;gap:6px;min-width:190px;padding:10px;border-radius:12px;background:linear-gradient(#2a2018,#16120f);box-shadow:inset 0 0 0 1px #c9a35a,0 14px 30px rgba(0,0,0,.75);animation:b3in .14s ease-out}
 .b3phm small{font-family:var(--display,serif);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#bfae8c;text-align:center;padding-bottom:2px}
 .b3phm .btn{width:100%;text-align:center;font-family:var(--display,serif);letter-spacing:.06em}
@@ -3267,6 +3267,13 @@ body.b3dprev .b3insp.hov .b3x{display:none}body.b3dprev .b3insp.hov{pointer-even
 .b3view .vtx .abi svg{width:18px;height:18px;max-height:none}.b3view .vtx .abpip{display:none}
 .b3view .vtx .abl{display:block;font:700 10.5px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#8a3a12}
 .b3view.slim .vtx .abrows{gap:6px}.b3view.slim .vtx .abi{width:16px;height:16px}.b3view.slim .vtx .abi svg{width:14px;height:14px}.b3view.slim .vtx .abl{font-size:9.5px}
+/* a low band (b3hViewPlace adds .short): small thumbnail, the stats in one wrapping row, and the whole viewer scrolls so nothing is cut off */
+.b3view.short{overflow-y:auto;overscroll-behavior:contain}
+.b3view.short header{padding:7px 8px 6px 12px}
+.b3view.short .vrow{padding:8px 12px 2px;gap:10px;align-items:flex-start}
+.b3view.short .vthumb{width:60px}
+.b3view.short .vstats{flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:6px 12px;font-size:12.5px}
+.b3view.short .vtx{flex:none;overflow:visible;margin:6px 12px 10px}
 
 /* the flat board's other marks on the 3D card faces (Malik, 2026-11-10) */
 .b3face .b3shield{position:absolute;left:50%;top:30%;translate:-50% -50%;width:38%;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7)) drop-shadow(0 0 calc(var(--fw)*.06) rgba(120,170,255,.8))}
@@ -10870,7 +10877,7 @@ function newGameCore(deckId,opp){
     const step=d=>{while(L.length&&d.timeRemaining()>4){const id=L.shift();if(!C[id])continue;let h='';try{h=cardFace(id,colorOf(id),'')}catch(e){}
         for(const m of h.matchAll(/src="([^"]+)"/g)){let u=m[1];if(seen.has(u)||u.startsWith('data:'))continue;seen.add(u);try{u=typeof artSwap==='function'?artSwap(u):u}catch(e){}
           const im=new Image();im.decoding='async';im.src=u;keep.push(im);if(im.decode)im.decode().catch(()=>{})}}if(L.length&&window.__duelPre===keep)ric(step)};ric(step)}catch(e){}
-  log(G,`You lead the ${DECKS[deckId].name} against the ${G.ai.name}.`,1);
+  log(G,`You lead ${theName(DECKS[deckId].name)} against ${theName(G.ai.name)}.`,1);
   startTurn(G,G.me);
   {const bg=DECK_BG[deckId];$('#game').style.setProperty('--gbg',bg?`url(${bg})`:'none');$('#game').classList.toggle('hasbg',!!bg)}
   show('game');try{$('#game').classList.remove('tagmode','ffamode')}catch(e){}render();
@@ -10952,6 +10959,8 @@ function creCanActivate(c,o){if(G.turn!=='me'||G.over)return false;return (typeo
 function slotActsReady(sp){const d=sp&&C[sp.id];return !!(d&&d.acts&&!sp.set&&!sp.trap&&G&&!G.over&&G.turn==='me'&&inMain(G)&&d.acts.some(a=>a.can(G,G.me,sp)))}
 function setCanActivate(sp){if(sp&&!sp.set&&!sp.trap&&C[sp.id]&&C[sp.id].acts)return slotActsReady(sp);if(!sp||!sp.set||sp.trap||G.over||(sp.setTurn===G.turnNo&&C[sp.id].quick))return false;const d=C[sp.id];const ok=G.turn==='me'?true:!!G.responding&&d.quick;if(!ok)return false;return !d.target||targetsFor(G,G.me,sp.id).length>0}
 function graveCanActivate(o){return G.turn==='me'&&!G.over&&inMain(G)&&((!o.graveUsed&&o.discard.some(id=>C[id].grave&&(!C[id].grave.can||C[id].grave.can(G,o))))||o.discard.some((id,i)=>C[id].pact&&canRaise(G,o,i))||(typeof giverRiseList==='function'&&giverRiseList(G,o).length>0))}
+// "the Ember Court", but never "the The Valkyrie Host" (QA audit 2026-12-01)
+function theName(n){n=String(n||'');return /^the\s/i.test(n)?n:'the '+n}
 function abilBadges(c,o,mine){const st=(c.sub?'<i class="sb-sub" title="Submerged: Immune and Unbreakable; surfaces at the start of its owner’s turn">🌊</i>':'')+(c.inf?`<i class="sb-inf" title="Infected: −${c.inf} DEF">☣${c.inf}</i>`:'')+(c.mask?`<i class="sb-mask" title="Wearing the ${c.mask} Mask">🎭</i>`:'')+(c.raised?'<i class="sb-rz" title="Raised from the grave">🜂</i>':'')+(c.id==='phantom'?'<i class="sb-ph" title="Phantom: shatters after it battles">◇</i>':'')+expBadges(c,o);return (st?`<span class="stx">${st}</span>`:'')+abilBadges0(c,o,mine)}
 function abilBadges0(c,o,mine){const d=C[c.id];const wb=d.windup&&!c.silenced?`<span class="windb" title="Wind-Up counters">⚙${c.wind||0}</span>`:'';if(c.silenced||!(d.act||d.negate||d.react))return wb;
   const b=[];if(d.negate)b.push(`<i class="${negReady(G,c)?'on':''}" title="Negate ${negReady(G,c)?'ready':'used this turn'}">⊘</i>`);
@@ -11632,7 +11641,7 @@ function showCore(id){
   for(const x of (window.SCREENS||['home','pick','game','ladder','mp'])){const el=$('#'+x);if(!el)continue;el.hidden=x!==id;el.classList.remove('leaving','entering')}
   // screen and table state as plain marks for the stylesheets (they replaced body:has(...) rules; perf pass 2026-11-09)
   document.body.dataset.scr=id;if(id!=='game'||!document.getElementById('ffatable'))document.body.classList.remove('ffatab');
-  const el=$('#'+id);if(id!=='home'){void el.offsetWidth;el.classList.add('entering')}
+  const el=$('#'+id);if(el&&id!=='home'){void el.offsetWidth;el.classList.add('entering')}
   if(id==='home')homeRefresh();
   musicFor(id==='game'?'battle':'menu');
 }
@@ -15996,10 +16005,16 @@ function m2Conf(){const go=$('#aimGo');if(!m2On()||G.aim==null||!go||G.sel==null
   b.querySelector('#m2cNo').onclick=m2ConfCancel;setTimeout(()=>{const f=b.querySelector('#m2cGo');f&&b.isConnected&&f.focus({preventScroll:true})},30)}
 // (Malik, 2026-11-18: "when i attack, the second dialogue to confirm needs to be removed, the confirm button needs to appear on the same modal i
 // clicked to attack"): picking an attack in the creature's pop-up marks it and opens a Confirm button right under it, in that pop-up
-function m2Pick(pa,b,x){pa.querySelectorAll('.m2pick').forEach(e=>e.classList.remove('m2pick'));const old=pa.querySelector('.m2cgo');if(old)old.remove();b.classList.add('m2pick');
+function m2Pick(pa,b,x){pa.querySelectorAll('.m2pick').forEach(e=>e.classList.remove('m2pick'));pa.querySelectorAll('.m2cgo,.m2cno').forEach(e=>e.remove());b.classList.add('m2pick');
   const g=document.createElement('button');g.type='button';g.className='btn primary m2act m2cgo';g.innerHTML=`${x.pick}<small>Before traps, guards and effects.</small>`;
   if(M2.x.pop&&M2.x.pop.classList.contains('b3m')){g.className='btn m2act m2cgo b3ab red';g.innerHTML=`<span>⚔ Confirm</span><em class="b3sub">${x.pick.replace(/^⚔ Confirm attack · /,'')}</em>`;g.setAttribute('aria-label',x.pick)}   // the 3D table's icon row (duel-ui/ui_9z_b3hud.js)
-  g.onclick=()=>{m2Close();x.go()};b.after(g);try{sfx('click')}catch(e){}setTimeout(()=>g.isConnected&&g.focus({preventScroll:true}),20);if(M2.x.pop&&M2.x.pop.classList.contains('b3m'))delete M2.x.pop.dataset.at;else if(M2.x.pop&&!M2.x.pop.classList.contains('sheet'))m2Place(M2.x.pop,false)}
+  g.onclick=()=>{m2Close();x.go()};b.after(g);
+  // a way back out of an attack that is being aimed (QA audit 2026-12-01: tapping Attack left no Cancel at any screen size, only Esc/right-click):
+  // shuts the pop-up, lets the creature go (the card viewer follows the selection) and returns the board to neutral
+  const cx=document.createElement('button');cx.type='button';cx.className=g.classList.contains('b3ab')?'btn m2act b3ab m2cno':'btn m2act m2cno';
+  cx.innerHTML=g.classList.contains('b3ab')?'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23"/></svg><span>Cancel</span>':'✕ Cancel';
+  cx.setAttribute('aria-label','Cancel attack');cx.onclick=e=>{e.stopPropagation();m2Close();m2ConfHide();try{if(typeof b3dInspect==='function')b3dInspect(null)}catch(x){}const vw=document.querySelector('.b3view');if(vw)vw.remove();if(G){G.aim=null;G.sel=null;render()}try{sfx('click')}catch(x){}};g.after(cx);
+  try{sfx('click')}catch(e){}setTimeout(()=>g.isConnected&&g.focus({preventScroll:true}),20);if(M2.x.pop&&M2.x.pop.classList.contains('b3m'))delete M2.x.pop.dataset.at;else if(M2.x.pop&&!M2.x.pop.classList.contains('sheet'))m2Place(M2.x.pop,false)}
 function m2AtkGo(l){if(!G)return;G.aim=l;M2.x.noConf=true;try{render();const g=$('#aimGo');if(g){M2.x.pass=true;try{g.click()}finally{M2.x.pass=false}}}finally{M2.x.noConf=false}m2ConfHide()}
 function m2ConfHide(){if(M2.x.conf){M2.x.conf.remove();M2.x.conf=null}document.body.classList.remove('m2confon')}
 function m2ConfCancel(){m2ConfHide();if(G){G.aim=null;render()}}
@@ -19336,7 +19351,7 @@ function tagNewGame(my,ally,r1,r2){
   g.tagOrder=[{k:my,role:'you',team:'me'},{k:r1,role:'r1',team:'ai'},{k:ally,role:'ally',team:'me'},{k:r2,role:'r2',team:'ai'}].map(s=>({...s,ord:TAG_ORD[s.role]}));
   g.me.tagSeats={cur:0,list:[{},tagSeat(ally,'Your partner',true)]};g.me.tagTurns=1;
   g.ai.tagSeats={cur:0,list:[{},tagSeat(r2,DECKS[r2].name)]};g.ai.tagTurns=0;
-  log(g,`Tag duel: you and the ${DECKS[ally].name} against the ${DECKS[r1].name} and the ${DECKS[r2].name}. Each team shares ${TAG_LP} life.`,1);
+  log(g,`Tag duel: you and ${theName(DECKS[ally].name)} against ${theName(DECKS[r1].name)} and ${theName(DECKS[r2].name)}. Each team shares ${TAG_LP} life.`,1);
   const gm=document.getElementById('game');if(gm){gm.classList.add('tagmode');let b=document.getElementById('tagbar');if(!b){b=document.createElement('div');b.id='tagbar';b.setAttribute('role','status');gm.appendChild(b)}b.dataset.k=''}
   tbApply(g,ally);tagBar(g,g.me);render();tagVS(g);setTimeout(()=>tbSay('start'),RM()?0:4200)}
 // ---- setup screen: four seats (deck-picker tiles); tap one to choose its deck; AI seats may stay on Random
@@ -19394,11 +19409,11 @@ const tbAlly=g=>((g&&g.tagOrder||[]).find(s=>s.role==='ally')||{}).k;
 function tbHearts(k){const l=tbLv(k);return `<span class="tgbond" title="${TB_PERK[l]}" aria-label="Bond level ${l} of 5: ${TB_PERK[l]}">${'♥'.repeat(l)}${'♡'.repeat(5-l)}<small>Bond ${l}</small></span>`}
 function tbApply(g,ally){const l=tbLv(ally);if(!l)return;const lp=l>=4?4:2;g.me.lp+=lp;
   if(l>=3){const s=g.me.tagSeats.list[1];if(s.deck.length)s.hand.push(s.deck.shift())}
-  log(g,`🤝 Bond ${l} with the ${DECKS[ally].name}: +${lp} team life${l>=3?', and your partner opens with 6 cards':''}.`)}
+  log(g,`🤝 Bond ${l} with ${theName(DECKS[ally].name)}: +${lp} team life${l>=3?', and your partner opens with 6 cards':''}.`)}
 function tagBondEnd(res){const g=G;if(!g||!g.tag)return '';if(g.__tbh!=null)return g.__tbh;const k=tbAlly(g);if(!k||!DECKS[k])return g.__tbh='';
   const b=tbGet(),l0=tbLv(k),add=res==='win'?3:1;b[k]=(b[k]|0)+add;try{localStorage.setItem(TB_KEY,JSON.stringify(b))}catch(e){}const l1=tbLv(k);
   if(l1>=5&&l0<5){try{COS.title.soulbound=['Soulbound','Max bond with a tag partner'];m2Grant({t:'title',k:'soulbound',n:'Soulbound'})}catch(e){}}
-  return g.__tbh=`<div class="tgbondend${l1>l0?' up':''}" style="--c:${DECKS[k].color}">${avatarHTML(k,'tgav')}<div><small>Bond with the ${esc2(DECKS[k].name)} · +${add}</small><b aria-label="Bond level ${l1} of 5">${'♥'.repeat(l1)}${'♡'.repeat(5-l1)}</b>${l1>l0?`<span>Bond ${l1}! ${TB_PERK[l1]}</span>`:''}</div></div>`}
+  return g.__tbh=`<div class="tgbondend${l1>l0?' up':''}" style="--c:${DECKS[k].color}">${avatarHTML(k,'tgav')}<div><small>Bond with ${esc2(theName(DECKS[k].name))} · +${add}</small><b aria-label="Bond level ${l1} of 5">${'♥'.repeat(l1)}${'♡'.repeat(5-l1)}</b>${l1>l0?`<span>Bond ${l1}! ${TB_PERK[l1]}</span>`:''}</div></div>`}
 // partner banter: a speech bubble from your partner's portrait (bond 2+; the opening line at any bond)
 const TB_SAY={start:['Let’s win this together!','Ready when you are, partner.','Two of us, two of them. I like those odds.'],
   turn:['Leave this turn to me!','Tagging in. Watch this.','My turn. Cover me.','I’ve got your back.'],
@@ -19426,7 +19441,7 @@ function ffaNewGame(my,r1,r2,r3){
   newGame(my,r1);const g=G;g.me.name='You';g.me.lp=g.ai.lp=FFA_LP;
   const seats=[g.ai,ffaSide(r2,DECKS[r2].name),ffaSide(r3,DECKS[r3].name)];seats.forEach((s,i)=>{s.ffaN=i+1});ffaNames(seats);
   g.ffa={seats,focus:g.ai,act:g.me,ko:[]};
-  log(g,`Free-for-all: you, the ${DECKS[r1].name}, the ${DECKS[r2].name} and the ${DECKS[r3].name}. Last one standing wins.`,1);
+  log(g,`Free-for-all: you, ${theName(DECKS[r1].name)}, ${theName(DECKS[r2].name)} and ${theName(DECKS[r3].name)}. Last one standing wins.`,1);
   const gm=document.getElementById('game');if(gm){gm.classList.add('ffamode');let b=document.getElementById('ffabar');if(!b){b=document.createElement('div');b.id='ffabar';b.setAttribute('role','toolbar');b.setAttribute('aria-label','Free-for-all players');gm.appendChild(b)}}
   ffaBar(g);render();try{tagVS&&ffaVS(g)}catch(e){}}
 const ffaAlive=g=>g.ffa.seats.filter(s=>!s.out);
@@ -21868,7 +21883,8 @@ function overcastFx(f){try{
     atk:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27 18 14M18 14l2-7 7-2-2 7-7 2"/><path d="M8 20l4 4"/></svg>',
     look:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/><path d="M14 10.5v7M10.5 14h7"/></svg>',
     crown:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23 7 10l6 6 3-9 3 9 6-6 2 13z"/><path d="M6 27h20"/></svg>',
-    back:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7l-9 9 9 9"/></svg>'};
+    back:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7l-9 9 9 9"/></svg>',
+    close:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23"/></svg>'};
   // what a pop-up button does, from its text: its word, icon and style
   function b3hAct(t){t=(t||'').replace(/\s+/g,' ').trim();
     // the Overpay choice (opAskPop): Normal or Overpay, each with how many cards it burns
@@ -21884,11 +21900,21 @@ function overcastFx(f){try{
     if(/ability|effect/i.test(t))return {w:'Effect',ic:'fx',cls:'gold'};
     if(/Activate|Cast|Play/i.test(t))return {w:'Activate',ic:'fx',cls:'gold'};
     const w=t.replace(/^[^A-Za-z]+/,'').split(/[\s:·(]/).slice(0,2).join(' ');return {w:w||'Use',ic:'fx'}}
+  // tall screens (Fold inner screen, portrait tablets): your plate sits right on top of the hand, so a lifted hand card (armed, or held
+  // while its actions are open) used to cover your name and life (QA audit 2026-12-01). The plate rises just clear of the lifted card
+  // (--b3mlift, in the plate's own zoomed px) and settles back when the card does.
+  function b3hPlateLift(held){const b=document.body,tall=b.classList.contains('b3dprev')&&!b.classList.contains('b3land')&&!b.classList.contains('b3phone');
+    const mb=tall&&document.getElementById('mbar'),c=mb&&(held||document.querySelector('#hand>.card.armed'));let v=0;
+    // measured from where the plate rests (its CSS top, --b3HTg - 4px, in #game's zoomed px), never from its moving rect, so the lift can't feed on itself
+    if(c&&mb.offsetHeight){const mr=mb.getBoundingClientRect(),z=mr.height/mb.offsetHeight||1,ht=parseFloat(b.style.getPropertyValue('--b3HTg')),cr=c.getBoundingClientRect();
+      if(ht>0){const bot=(ht-4)*z;if(cr.top<bot-2&&cr.left<mr.right&&cr.right>mr.left)v=Math.round((bot-cr.top)/z+16)}}   // +16: the life drop hangs below the plate
+    if(v!==(HELD.lift||0)){HELD.lift=v;b.style.setProperty('--b3mlift',v+'px')}}
   function b3hMenu(){const p=typeof M2!=='undefined'&&M2.x&&M2.x.pop;
     // a hand card stays lifted and still while its actions are open, and the bar stays put, so it isn't a moving target (Malik, 2026-11-10)
     const held=p&&M2.x.akey&&/^#hand/.test(M2.x.akey)?document.querySelector(M2.x.akey):null;
     document.querySelectorAll('#hand>.card.b3held').forEach(c=>{if(c!==held){c.classList.remove('b3held');c.style.removeProperty('translate')}});
     if(!held)HELD.t='';else{if(HELD.k!==M2.x.akey){HELD.k=M2.x.akey;HELD.t=held.style.translate||''}if(!held.classList.contains('b3held'))held.classList.add('b3held');if(HELD.t&&held.style.translate!==HELD.t)held.style.setProperty('translate',HELD.t)} // held at its full lift (or the raised-into-view height it had), never frozen part-way up mid-animation (2026-11-16)
+    b3hPlateLift(held);
     if(!p)return;if(p.dataset.b3){const vw=!!document.querySelector('.b3view');if(!held||!p.dataset.at||(vw&&!p.dataset.vw)){if(vw)p.dataset.vw='1';b3hPlace(p)}return} // placed once, and once more when the viewer opens beside it
     p.dataset.b3='1';p.classList.add('b3m');p.classList.remove('sheet');
     const pa=p.querySelector('.m2pa');if(!pa)return;const btns=[...pa.querySelectorAll(':scope>button')];const sum={};
@@ -21900,6 +21926,8 @@ function overcastFx(f){try{
       sum.satk.classList.add('b3pos');sum.sdef.classList.add('b3pos');
       sb.addEventListener('click',e=>{e.stopPropagation();p.classList.add('b3posmode');(sum.satk.disabled?sum.sdef:sum.satk).focus({preventScroll:true});try{sfx('click')}catch(x){}b3hPlace(p)});
       bk.addEventListener('click',e=>{e.stopPropagation();p.classList.remove('b3posmode');sb.focus({preventScroll:true});b3hPlace(p)})}
+    // tall screens: a held hand card has no viewer (and so no viewer ×) beside it, so its icon row ends with a Close (QA audit 2026-12-01)
+    if(document.body.classList.contains('b3dprev')&&!document.body.classList.contains('b3land')&&!document.body.classList.contains('b3phone')&&/^#hand/.test(M2.x.akey||'')){const cl=document.createElement('button');cl.type='button';cl.className='btn b3ab b3close';cl.setAttribute('aria-label','Close');cl.innerHTML=IC.close+'<span>Close</span>';cl.addEventListener('click',e=>{e.stopPropagation();m2Close(true)});pa.appendChild(cl)}
     const pf=p.querySelector('.m2pf');if(pf)[...pf.querySelectorAll('button')].forEach(b=>{if(/Inspect/.test(b.textContent)){b.className='btn b3ab b3look';b.innerHTML=IC.look+'<span>Inspect</span>';b.setAttribute('aria-label','Inspect');pa.appendChild(b)}});
     b3hPlace(p)}
   // above the card it is about, a notch pointing down at it (below the card if there is no room above)
@@ -21930,10 +21958,16 @@ function overcastFx(f){try{
     try{if(B3D.pick||document.querySelector('.b3insp.on'))b3dInspect(null)}catch(e){}
     try{const ov=document.getElementById('overlay');if(ov&&!ov.hidden&&ov.querySelector(':scope>.insp'))closeOverlay()}catch(e){}
     return true}
+  // remembers when b3hViewPlace found no room (same screen size, same lifted card), so the viewer isn't rebuilt and dropped every frame
+  function b3hViewSig(){const l=document.querySelector('#hand>.card.armed,#hand>.card.b3held');return VP.w+'x'+VP.h+'|'+(l?l.dataset.i:'-')}
   function b3hView(){if(b3hSumClose())return;let v=document.querySelector('.b3view');
+    if(HELD.vskip&&!B3D.pick){if(HELD.vskip===b3hViewSig()){if(v)v.remove();return}HELD.vskip=''}
     // the full inspect window is already showing this card (a tap on a rival creature on touch screens opened both, one over the other)
-    // phones: while you pick a lane, slot, tribute or target, the viewer would lie over half the board, so it stays shut (ⓘ opens it)
-    if(document.body.classList.contains('b3phone')&&G&&(G.arm!=null||G.armSlot!=null||G.xPick||G.revive)&&!(typeof M2!=='undefined'&&M2.x&&M2.x.pop)&&!B3D.pick){if(v)v.remove();return}
+    // phones and tall screens (the Fold's inner screen): while you pick a lane, slot, tribute or target, the viewer would lie over half the
+    // board or squeeze into the strip above your plate, so it stays shut (the lifted card shows it; ⓘ opens it)
+    if((document.body.classList.contains('b3phone')||(document.body.classList.contains('b3dprev')&&!document.body.classList.contains('b3land')))&&G&&(G.arm!=null||G.armSlot!=null||G.xPick||G.revive)&&!(typeof M2!=='undefined'&&M2.x&&M2.x.pop)&&!B3D.pick){if(v)v.remove();return}
+    // tall screens: a hand card held up with its actions open is readable as it is, and the strip above your plate is too low for the viewer
+    if(document.body.classList.contains('b3dprev')&&!document.body.classList.contains('b3land')&&!document.body.classList.contains('b3phone')&&typeof M2!=='undefined'&&M2.x&&M2.x.pop&&/^#hand/.test(M2.x.akey||'')&&!B3D.pick){if(v)v.remove();return}
     if(document.querySelector('#overlay:not([hidden])>.insp')){if(v)v.remove();if(B3D.pick||document.querySelector('.b3insp.on'))try{b3dInspect(null)}catch(e){}return} // and it doesn't come back when that window closes
    const it=b3hCardOf();if(!it||!it.id||!C[it.id]){if(v)v.remove();return}
     if(!v){v=document.createElement('section');v.className='b3view';v.setAttribute('aria-label','Card viewer');document.body.appendChild(v)}
@@ -21965,10 +21999,13 @@ function overcastFx(f){try{
       if(rs.length){const L={l:Math.min(...rs.map(r=>r.left)),t:Math.min(...rs.map(r=>r.top)),r:Math.max(...rs.map(r=>r.right)),b:Math.max(...rs.map(r=>r.bottom))};
         if(L.l-8-x>=200){w=Math.min(w,(L.l-8-x)/S)}
         else{const top=er?er.bottom+6:6,bot=mr?mr.top-6:H-6,up=L.t-6-top,dn=bot-(L.b+6);
+          // no band tall enough, or a hand card is lifted into it (tablets in landscape: the viewer sat on the armed card, so tapping it again
+          // to cancel hit the viewer, QA audit 2026-12-01): no viewer; the lifted card shows itself and Inspect opens the full window
+          if(!B3D.pick&&(Math.max(up,dn)<150||document.querySelector('#hand>.card.armed,#hand>.card.b3held'))){HELD.vskip=b3hViewSig();v.remove();return}
           w=Math.max(240,Math.min(360,W*.5))/S;x=Math.max(8,(W-w*S)/2);
           if(dn>=up){y=L.b+6;mh=dn/S}else{y=top;mh=up/S}
-          v.style.left=x+'px';v.style.top=y+'px';v.style.width=w+'px';v.style.maxHeight=Math.max(90,mh)+'px';v.classList.add('slim');return}}}
-    v.style.left=x+'px';v.style.top=y+'px';v.style.width=w+'px';v.style.maxHeight=Math.max(140,mh)+'px';v.classList.toggle('slim',phone||mh<300||w<260)} // a narrow column (the gap beside the lanes) can't fit the 112px thumbnail plus the stats
+          v.style.left=x+'px';v.style.top=y+'px';v.style.width=w+'px';v.style.maxHeight=Math.max(90,mh)+'px';v.classList.add('slim');v.classList.toggle('short',mh<200);return}}}
+    v.style.left=x+'px';v.style.top=y+'px';v.style.width=w+'px';v.style.maxHeight=Math.max(140,mh)+'px';v.classList.toggle('slim',phone||mh<300||w<260);v.classList.toggle('short',mh<200)} // short: a band too low for the thumbnail and the stat column (it cut DEF off on the Fold) gets the compact row and scrolls // a narrow column (the gap beside the lanes) can't fit the 112px thumbnail plus the stats
   // 4. drag to play
   function drag(){const dg=document.querySelector('.mddrag');layer().classList.toggle('dragging',!!dg);if(!dg)return;const card=dg.querySelector('.card');const id=card&&card.dataset.id;if(!id||!C[id])return;
     const d=C[id],slots=d.t==='c'?[...document.querySelectorAll('#mfield>.lane')].filter((l,i)=>!G.me.field[i]):d.field?[document.getElementById('mz-fz')].filter(Boolean):[...document.querySelectorAll('#mspells>.sslot')].filter((s,i)=>!G.me.spells[i]);
@@ -25285,7 +25322,7 @@ var CLK={max:240,turn:60,opp:30};
 
 // ===== ui_9z_zstamp.js =====
 // ---------- Build stamp: lets two online players see which of them runs the newer build ----------
-var TITHE_STAMP=1795634982; // build time, written by the build step (used to tell which of two online players is on the newer version)
+var TITHE_STAMP=1796159611; // build time, written by the build step (used to tell which of two online players is on the newer version)
 
 // ===== ui_9z_shortcode.js =====
 // ---------- Short online codes: every online match is joined with a 5-digit number.
@@ -28237,7 +28274,7 @@ body.htside-on.htdeals #htside{display:none}
 @media (min-width:900px){body.htside-on:not(.htdeals) #store{padding-right:calc(var(--hw) * .86)}
   body.htside-on .htsub{left:auto;right:max(12px,calc(var(--hw) * .08));translate:0;bottom:7vh;top:auto;max-width:min(320px,calc(var(--hw) * .9))}}
 @media (min-width:600px) and (max-width:899px){:root{--hw:230px}body.htside-on:not(.htdeals) #store{padding-right:196px}}
-@media (max-width:599px){:root{--hw:118px}#htside{bottom:-70px}body.htside-on:not(.htdeals) #store #m2body{padding-bottom:170px}}
+@media (max-width:599px){body.htside-on #htside{display:none}} /* phones and the Fold cover screen: no room beside the shelves, she sat on the section tiles (QA 2026-12-01); her welcome card still shows her */
 @media (prefers-reduced-motion:reduce){.dl3cta,.dl3cta::after,#htside img{animation:none}}
 /* profile picture items: closer on the face */
 `;document.head.appendChild(css);
