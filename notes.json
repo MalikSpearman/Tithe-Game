@@ -1,5 +1,16 @@
 [
  {
+  "version": "0.1.5",
+  "date": "Dec 2, 2026",
+  "title": "Under the Hood",
+  "items": [
+   "A big behind-the-scenes cleanup: hundreds of stacked patches in the game's code are now folded into the code they changed, so fixes stop undoing each other",
+   "Cards sent to the grave and erased cards now resolve their extra effects in the right order again",
+   "If a music track fails to load, the game falls back to the right track instead of going silent",
+   "Everything plays the same: every card, attack, spell, trap, voice line, Store item and gold reward was checked against the previous version"
+  ]
+ },
+ {
   "version": "0.1.4",
   "date": "Dec 1, 2026",
   "title": "Art on the Field",
