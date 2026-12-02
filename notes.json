@@ -2,6 +2,14 @@
  {
   "version": "0.1.5",
   "date": "Dec 2, 2026",
+  "title": "Rolled back",
+  "items": [
+   "The game is back to the v0.1.4 version while a problem from the last update is fixed (Full Art cards and other cards showed wrong)"
+  ]
+ },
+ {
+  "version": "0.1.5",
+  "date": "Dec 2, 2026",
   "title": "Under the Hood",
   "items": [
    "A big behind-the-scenes cleanup: hundreds of stacked patches in the game's code are now folded into the code they changed, so fixes stop undoing each other",
