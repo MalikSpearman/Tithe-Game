@@ -27,9 +27,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node tools/manifest.js
-      - name: Build and publish installers
+      # electron-builder's own publishing raced: whichever job finished second could not see the release the other one had
+      # just made, tried to create it again and failed ("already_exists"), so v0.1.3 and the first v0.1.5 run lost their Mac
+      # files. Build only, then create the release if it is missing and upload this job's files to it.
+      - name: Build installers
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --publish never
+      - name: Attach installers to the release
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: npx electron-builder --publish always
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --title "${V#v}" --notes "" || sleep 5
+          shopt -s nullglob
+          files=(dist/*.dmg dist/*.zip dist/*.exe dist/*.blockmap dist/latest*.yml)
+          gh release upload "$V" "${files[@]}" --clobber
