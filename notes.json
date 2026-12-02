@@ -1,10 +1,10 @@
 [
  {
-  "version": "0.1.5",
+  "version": "0.1.6",
   "date": "Dec 2, 2026",
   "title": "Rolled back",
   "items": [
-   "The game is back to the v0.1.4 version while a problem from the last update is fixed (Full Art cards and other cards showed wrong)"
+   "The game is back to the v0.1.4 version while a problem from the v0.1.5 update is fixed (Full Art cards and other cards showed wrong). The first roll-back didn't reach installed games; this one does."
   ]
  },
  {
