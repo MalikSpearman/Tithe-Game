@@ -2303,19 +2303,15 @@ button.overpay.on{background:linear-gradient(180deg,#9a4a2a,#5a2614);color:#fff}
 @media (prefers-reduced-motion:reduce){.h3ms-panel,.h3ms-scrim,.h3mt,.h3mt::before,.h3mt-e img,.h3-mbc img{transition:none;animation:none}}
 /* ===== zz_hub.css ===== */
 /* ---------- action hub ---------- */
-.acthub,.gravehub{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 12px 6px 10px;font:700 13px/1 var(--body);cursor:pointer;
+.acthub,.gravehub{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 12px 6px 10px;font:700 13px/1 var(--body);cursor:pointer;
   border:1px solid #5a5045;background:linear-gradient(180deg,#2c261f,#1a1612);color:var(--ink-dim)}
 .acthub b{font-family:var(--display);font-size:16px;color:var(--ink)}
-.acthub.live{border-color:#ffd56a;color:#2a1c06;background:linear-gradient(180deg,#ffe49a,#d9a648);box-shadow:0 0 0 2px rgba(255,214,110,.25),0 0 16px rgba(255,214,110,.55)}
+.acthub.live{border-color:#ffd56a;color:#2a1c06;background:linear-gradient(180deg,#ffe49a,#d9a648);box-shadow:0 0 0 2px rgba(255,214,110,.25),0 0 16px rgba(255,214,110,.55);animation:hubPulse 1.6s ease-in-out infinite}
 .acthub.live b{color:#2a1c06}
-/* the pulse is a glow layer that fades in and out (opacity only, drawn by the graphics card); animating box-shadow itself repainted
-   the pill and the page under it on every frame (QA 2026-12-01) */
-.acthub.live::after,.gravehub::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;will-change:opacity;animation:hubGlow 1.6s ease-in-out infinite}
-.acthub.live::after{box-shadow:0 0 0 4px rgba(255,214,110,.35),0 0 26px rgba(255,214,110,.85)}
-.gravehub::after{box-shadow:0 0 24px rgba(190,140,255,.95)}
-@keyframes hubGlow{50%{opacity:1}}
-.gravehub{border-color:#b58cff;color:#efe6ff;background:linear-gradient(180deg,#4a2f7a,#241a3c);box-shadow:0 0 14px rgba(170,120,255,.55)}
+@keyframes hubPulse{50%{box-shadow:0 0 0 4px rgba(255,214,110,.35),0 0 26px rgba(255,214,110,.85)}}
+.gravehub{border-color:#b58cff;color:#efe6ff;background:linear-gradient(180deg,#4a2f7a,#241a3c);box-shadow:0 0 14px rgba(170,120,255,.55);animation:graveHubPulse 1.6s ease-in-out infinite}
 .gravehub i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ffd56a;color:#2a1c06;border-radius:999px;padding:3px 7px}
+@keyframes graveHubPulse{50%{box-shadow:0 0 24px rgba(190,140,255,.95)}}
 .acthub:focus-visible,.gravehub:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:520px){.acthub span,.gravehub .gl{display:none}.acthub,.gravehub{padding:6px 9px}}
 .btn.nudge{animation:nudge 1.3s ease-in-out infinite}
@@ -2359,7 +2355,7 @@ button.overpay.on{background:linear-gradient(180deg,#9a4a2a,#5a2614);color:#fff}
 .diffnote{flex-basis:100%;margin:0;font-size:12.5px;color:var(--ink-dim)}
 .xchip.diffchip{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid}.xchip.diffchip.d-easy{color:#bff0cf;border-color:#4f9e6c;background:rgba(40,90,60,.5)}.xchip.diffchip.d-hard{color:#ffc4b4;border-color:#c0503a;background:rgba(110,30,20,.55)}
 .hinfo .hx{font-style:normal;color:var(--gold);font-family:var(--body);font-size:12px}
-@media (prefers-reduced-motion:reduce){.acthub.live::after,.gravehub::after,.btn.nudge{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.acthub.live,.gravehub,.btn.nudge{animation:none!important}}
 
 
 /* (Malik, 2026-11-06) the gold ready-to-attack sword on the card corner is retired: the red sword in the card's centre (.cando.atk) shows it.
@@ -2789,7 +2785,7 @@ html.gfx-low .bcut .bc-hero img,html.gfx-low .xcut .xc-hero img{filter:drop-shad
 html.gfx-med #game .lane .rune,html.gfx-low #game .lane .rune{animation:none;opacity:.85}
 html.gfx-med .btn.endturn::before,html.gfx-low .btn.endturn::before{animation:none}
 html.gfx-med #game .card.fancy::after,html.gfx-low #game .card.fancy::after,html.gfx-med #game .card.legend::after,html.gfx-low #game .card.legend::after{animation:none}
-html.gfx-low :is(.acthub.live,.gravehub)::after{animation:none}
+html.gfx-low .acthub.live{animation:none}
 html.gfx-low #home .h3 *,html.gfx-low #home .h3::before,html.gfx-low #home .h3::after{animation-play-state:paused}
 /* the frames-per-second meter (Graphics → Show FPS) */
 #fpsm{position:fixed;left:max(6px,env(safe-area-inset-left,0px));bottom:max(6px,env(safe-area-inset-bottom,0px));z-index:9999;pointer-events:none;padding:4px 8px;border-radius:8px;
@@ -3157,18 +3153,6 @@ body.b3dprev.m2popon #game .mid #atk,body.b3dprev.m2popon #game .mid #cancel,bod
 .b3face{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden}
 .b3face>.card{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none;transform:none;animation:none}
 .b3face>.card .foot .a,.b3face>.card .foot .d{visibility:hidden}
-/* art-first on the field, like Master Duel (Malik, 2026-12-01): rules text was 3–5 px on the board and unreadable, so a card in play shows
-   its painting down to the stat strip and its abilities as large icons; tapping it opens the viewer with the full text, as before.
-   Only the 3D board's faces: the hand, the viewer and the deck builder keep the full card. */
-.b3face>.card:not(.fullart) .art{left:6%;right:6%;height:auto;bottom:12%}
-.b3face>.card .type{display:none}
-.b3face>.card .tx{top:auto;bottom:13.5%;left:6%;right:6%;height:auto;padding:0 2cqw;background:none;box-shadow:none;-webkit-mask:none;mask:none;flex-direction:row;justify-content:flex-start}
-.b3face>.card .tx>:not(.abrows),.b3face>.card .abt,.b3face>.card .abr:not(:has(.abi)){display:none}
-.b3face>.card .abrows{display:flex;flex-direction:row;gap:2cqw}
-.b3face>.card .abr{padding:0;margin:0;background:none;border:0}
-.b3face>.card .abi{width:15cqw;height:15cqw;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#2b2216;
-  background:radial-gradient(circle at 38% 32%,#f4e6c4,#c9ad7a);box-shadow:0 0 0 .8cqw #1a1714,0 0 0 1.6cqw #c9a26a,0 1cqw 3cqw rgba(0,0,0,.7)}
-.b3face>.card .abi svg{width:62%;height:62%}
 /* 1. live ATK / DEF in the 3D Table's style: a dark band along the card's foot with a red ATK box and a blue DEF box */
 .b3nums{position:absolute;z-index:8;left:calc(var(--fw)*.035);right:calc(var(--fw)*.035);bottom:calc(var(--fw)*.012);height:calc(var(--fw)*.15);display:flex;justify-content:space-between;align-items:center;pointer-events:none} /* in the card's own stat strip along its foot (where the printed numbers were), so the front has no empty band */
 .b3nums span{position:relative;display:grid;place-items:center;min-width:calc(var(--fw)*.3);height:calc(var(--fw)*.15);margin:0;border-radius:calc(var(--fw)*.045);
@@ -3306,7 +3290,7 @@ body.b3dprev .b3insp.hov .b3x{display:none}body.b3dprev .b3insp.hov{pointer-even
 /* status icons and badges stay upright however the card is turned (Defense = sideways, the rival's = upside down) */
 .b3face .gst em,.b3face .b3chips em,.b3face .b3trib,.b3face .b3sword,.b3face .b3shield,.b3face .b3nums>span{rotate:var(--b3up,0deg)}
 .b3face.foe .b3nums>span{rotate:calc(var(--b3up,0deg) - 180deg)}
-.b3face .gst .ch{color:#ffe2a0;font-size:calc(var(--fw)*.11);white-space:nowrap;padding:0 .6em} /* word chips ("Battle-proof") stay on one line; they wrapped onto two over the card's name */
+.b3face .gst .ch{color:#ffe2a0;font-size:calc(var(--fw)*.11)}
 body.b3dprev .m2pop.b3m .b3ab .b3sub{font:700 10px/1 var(--body);font-style:normal;letter-spacing:.04em;text-transform:none;opacity:.85;margin-top:-2px}
 /* player plates on the 3D board (Malik, 2026-11-10: "fix player cards"): the medallion on the left, then two lines,
    "You · Deck" over your title and chips (never hidden under the medallion), hand count and clock on the right */
@@ -17364,8 +17348,7 @@ try{Object.assign(VOICE,{
   sol_goddess:VOICE.sol_goddess||{g:'f',p:1,r:.9,line:'Every sin returns to me. I return it to dust.'}})}catch(e){}
 // duel emotes: recorded clips (falls back to silence, never the robot voice, for any emote without one)
 {const EMO={'Well met, duelist.':'emote_0','The tithe is due!':'emote_1','Your deck runs thin.':'emote_2','Is that all you have?':'emote_3'};
-  // this pack has no emote_2; the newer ElevenLabs pack (vopack_c2) has all four as v_emote_N, so either key plays (QA 2026-12-01)
-  const _sl=speakLine;speakLine=function(text,v){const e=EMO[text];if(e){const k=VO_FILES.has(e)?e:VO_FILES.has('v_'+e)?'v_'+e:null;if(k&&typeof playVO==='function')playVO(k,()=>{});return}return _sl.apply(this,arguments)}}
+  const _sl=speakLine;speakLine=function(text,v){const k=EMO[text];if(k){if(typeof playVO==='function'&&VO_FILES.has(k))playVO(k,()=>{});return}return _sl.apply(this,arguments)}}
 
 // ===== ui_9n_vsclash.js =====
 // ---------- VS screen: bigger fighters that lunge at each other and clash in the middle (sparks, crossing slashes, shockwave). ----------
@@ -25339,7 +25322,7 @@ var CLK={max:240,turn:60,opp:30};
 
 // ===== ui_9z_zstamp.js =====
 // ---------- Build stamp: lets two online players see which of them runs the newer build ----------
-var TITHE_STAMP=1796165010; // build time, written by the build step (used to tell which of two online players is on the newer version)
+var TITHE_STAMP=1796159611; // build time, written by the build step (used to tell which of two online players is on the newer version)
 
 // ===== ui_9z_shortcode.js =====
 // ---------- Short online codes: every online match is joined with a 5-digit number.

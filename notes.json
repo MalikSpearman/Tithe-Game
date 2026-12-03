@@ -1,5 +1,13 @@
 [
  {
+  "version": "0.1.7",
+  "date": "Dec 3, 2026",
+  "title": "Card text is back",
+  "items": [
+   "Cards on the table show their full rules text again. The v0.1.4 change that hid it behind ability icons left some cards with an empty text box and pushed Full Art text under the artwork; it's removed."
+  ]
+ },
+ {
   "version": "0.1.6",
   "date": "Dec 2, 2026",
   "title": "Rolled back",
