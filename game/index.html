@@ -200,9 +200,9 @@ button.stat.grave:hover{filter:brightness(1.2)}
 .card .tx{position:absolute;left:8%;right:8%;top:57.53%;height:37.07%;z-index:6;display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;
   padding:2cqw 3cqw 2.6cqw;font-size:5.4cqw;line-height:1.22;color:#2e2518;overflow:hidden;border-radius:1.5cqw;
   background:radial-gradient(120% 100% at 50% 40%,#f1e3c3,#dcc79d 70%,#c6ad7e);box-shadow:inset 0 0 3.5cqw rgba(90,60,20,.5),inset 0 0 0 .55cqw #1a1714;
-  /* it runs down between the ATK and DEF badges and curves round them, so they never sit on the text (Malik, 2026-11-15) */
-  -webkit-mask:radial-gradient(circle 6.6cqw at 0 calc(100% - .8cqw),#0000 97%,#000 100%),radial-gradient(5.6cqw 6.6cqw at calc(100% + 1.1cqw) 100%,#0000 97%,#000 100%);-webkit-mask-composite:source-in;
-  mask:radial-gradient(circle 6.6cqw at 0 calc(100% - .8cqw),#0000 97%,#000 100%),radial-gradient(5.6cqw 6.6cqw at calc(100% + 1.1cqw) 100%,#0000 97%,#000 100%);mask-composite:intersect}
+  /* it runs down between the ATK and DEF badges and curves round them, so they never sit on the text (Malik, 2026-11-15). Sized in % of the box, not cqw: the desktop app's engine read cqw inside a mask against the window, so on big screens the notches grew into holes that ate the rules text (2026-12-03) */
+  -webkit-mask:radial-gradient(7.86% 14.1% at 0 98.29%,#0000 97%,#000 100%),radial-gradient(6.67% 14.1% at 101.31% 100%,#0000 97%,#000 100%);-webkit-mask-composite:source-in;
+  mask:radial-gradient(7.86% 14.1% at 0 98.29%,#0000 97%,#000 100%),radial-gradient(6.67% 14.1% at 101.31% 100%,#0000 97%,#000 100%);mask-composite:intersect}
 .card .tx em{font-style:normal;font-weight:700;color:#2e2518}
 .card .foot{position:absolute;left:2.5cqw;right:2.5cqw;top:89.6%;bottom:auto;height:13.07%;z-index:7;display:flex;align-items:center;justify-content:space-between;
   font-family:var(--display);color:#d9cdb4;font-size:4.4cqw;letter-spacing:.08em}
@@ -25322,7 +25322,7 @@ var CLK={max:240,turn:60,opp:30};
 
 // ===== ui_9z_zstamp.js =====
 // ---------- Build stamp: lets two online players see which of them runs the newer build ----------
-var TITHE_STAMP=1796159611; // build time, written by the build step (used to tell which of two online players is on the newer version)
+var TITHE_STAMP=1796335425; // build time, written by the build step (used to tell which of two online players is on the newer version)
 
 // ===== ui_9z_shortcode.js =====
 // ---------- Short online codes: every online match is joined with a 5-digit number.
@@ -29245,7 +29245,7 @@ try{const _pd=passDraw;passDraw=function(){const r=_pd.apply(this,arguments);try
 .card.popart .popglow{position:absolute;left:5%;right:5%;top:-14%;height:58%;z-index:3;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--fc) 75%,#fff 15%),transparent 75%);opacity:.5;filter:blur(4cqw);animation:popGlow 3s ease-in-out infinite}
 .card.popart .popsh{position:absolute;z-index:8;pointer-events:none;display:block!important;background:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,236,190,.75) 45%,rgba(200,140,60,.55) 100%)!important;opacity:.85;
   filter:drop-shadow(0 0 1.2cqw color-mix(in srgb,var(--fc) 90%,transparent));animation:popShard 3.4s ease-in-out infinite;animation-delay:var(--d)}
-.card.popart .tx,.card.popart .foot,.card.popart .type{z-index:7!important}
+.card.popart .tx,.card.popart .foot,.card.popart .type{z-index:10!important}
 .card.popart .head{box-shadow:0 1cqw 3cqw rgba(0,0,0,.6)}
 .card.popart .art{opacity:0}
 .card[data-id^="ysm_unveiled"] .art img{scale:1.75;transform-origin:50% 26%!important}

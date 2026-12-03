@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.1.8",
+  "date": "Dec 3, 2026",
+  "title": "Rules text fixed on every card",
+  "items": [
+   "The rules box's curved corners (round the ATK and DEF badges) were sized against the window instead of the card in the desktop app, so on big screens they cut holes through the rules text. Fixed on every card, every size.",
+   "Full Art cut-outs now always sit behind the rules text, so the text reads on top of the art."
+  ]
+ },
+ {
   "version": "0.1.7",
   "date": "Dec 3, 2026",
   "title": "Card text is back",
